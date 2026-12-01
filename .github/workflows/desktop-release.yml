@@ -34,13 +34,20 @@ jobs:
         with:
           node-version: 22
 
-      # desktop 的 postinstall 会下载 Electron 二进制，canvas-agent 会装对应平台的 Codex
+      - uses: oven-sh/setup-bun@v2
+
+      # 与 Dockerfile、github-pages.yml 一致用 bun：web 的 antd 6 与 pro-components 的 peer 依赖冲突，npm 会直接报 ERESOLVE
       - name: Install dependencies
         shell: bash
         run: |
-          for dir in web director-desk canvas-agent desktop; do
-            npm install --prefix "$dir" --no-audit --no-fund
+          for dir in web director-desk canvas-agent; do
+            (cd "$dir" && bun install)
           done
+
+      # desktop 用 npm：Electron 二进制靠 postinstall 下载，canvas-agent 已装好对应平台的 Codex
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
 
       - name: Build desktop resources
         run: node desktop/build.mjs
