@@ -66,7 +66,7 @@ jobs:
       - name: Package
         working-directory: desktop
         env:
-          # 尚未配置签名证书，先出未签名产物
+          # 尚未配置签名证书：不搜索钥匙串，macOS 按 package.json 的 identity "-" 做 ad-hoc 签名
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npx electron-builder ${{ matrix.target }} --publish never
 

@@ -32,6 +32,9 @@ cpSync(join(root, "canvas-agent"), join(bundle, "canvas-agent"), {
     filter: (src) => {
         const parts = relative(join(root, "canvas-agent"), src).split(sep);
         if (parts[0] === "src" || parts[0].endsWith(".tsbuildinfo")) return false;
+        // .bin 里是符号链接，cpSync 会复制成指向本机开发目录的绝对路径，签名校验会因此失败；
+        // Agent 用 require.resolve 定位 Codex，不经过 .bin
+        if (parts[0] === "node_modules" && parts[1] === ".bin") return false;
         return !(parts[0] === "node_modules" && SKIP_MODULES.has(parts[1]));
     },
 });

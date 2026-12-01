@@ -35,7 +35,9 @@
     ],
     "mac": {
       "category": "public.app-category.graphics-design",
-      "target": "dmg"
+      "target": "dmg",
+      "identity": "-",
+      "hardenedRuntime": false
     },
     "win": {
       "target": "nsis"
