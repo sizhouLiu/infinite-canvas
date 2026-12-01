@@ -52,21 +52,23 @@ jobs:
       - name: Build desktop resources
         run: node desktop/build.mjs
 
-      # 版本号取自 tag，手动触发时回落到 VERSION 文件
+      # 版本号取自 tag，手动触发时回落到 VERSION 文件。
+      # 直接写进 package.json，不用 electron-builder 的 -c.extraMetadata.version：
+      # 该参数在 Windows 的 PowerShell 下会被拆开，被当成配置文件路径。
       - name: Resolve version
-        id: version
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
           [[ "$GITHUB_REF" == refs/tags/* ]] || version="$(tr -d 'v \n' < VERSION)"
-          echo "value=$version" >> "$GITHUB_OUTPUT"
+          node -e "const fs=require('fs'),f='desktop/package.json',p=JSON.parse(fs.readFileSync(f));p.version=process.argv[1];fs.writeFileSync(f,JSON.stringify(p,null,2)+'\n')" "$version"
+          echo "打包版本 $version"
 
       - name: Package
         working-directory: desktop
         env:
           # 尚未配置签名证书，先出未签名产物
           CSC_IDENTITY_AUTO_DISCOVERY: false
-        run: npx electron-builder ${{ matrix.target }} --publish never -c.extraMetadata.version=${{ steps.version.outputs.value }}
+        run: npx electron-builder ${{ matrix.target }} --publish never
 
       # 三个 job 并发上传同一个 Release，create 可能撞车，失败后重新 view 即可
       - name: Upload to release
