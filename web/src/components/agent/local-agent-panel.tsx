@@ -6,6 +6,7 @@ import { Bot, History, MessageSquare, PanelRightClose, PlugZap, Plus, Sparkles, 
 import { useTranslation } from "react-i18next";
 
 import i18n from "@/i18n";
+import { RUNTIME_AGENT_TOKEN, RUNTIME_AGENT_URL } from "@/constant/runtime-config";
 import { readAgentUrlBootstrap } from "@/lib/agent/agent-url-bootstrap";
 import { canvasThemes } from "@/lib/canvas-theme";
 import { upscaleDataUrl } from "@/lib/canvas/canvas-image-data";
@@ -192,6 +193,8 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
     const threadOperationSequenceRef = useRef(0);
     const endpoint = useMemo(() => url.trim().replace(/\/$/, ""), [url]);
     const urlAgentAutoConnect = searchParams.has("agentUrl") && searchParams.has("agentToken");
+    // 桌面版在页面启动前注入内嵌 Agent 的地址和 token，连接过一次后沿用本地保存的设置
+    const desktopAgentAutoConnect = Boolean(RUNTIME_AGENT_URL && RUNTIME_AGENT_TOKEN && !enabled && !connected);
     useEffect(() => {
         let disposed = false;
         void acquireAgentClientId().then((clientId) => {
@@ -985,11 +988,16 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
         if (urlAgentAutoConnect && confirmTools) setAgentState({ confirmTools: false });
     }, [confirmTools, setAgentState, urlAgentAutoConnect]);
 
+    useLayoutEffect(() => {
+        if (!desktopAgentAutoConnect) return;
+        setAgentState({ url: RUNTIME_AGENT_URL, token: RUNTIME_AGENT_TOKEN, silentConnect: true, connectError: "" });
+    }, [desktopAgentAutoConnect, setAgentState]);
+
     useEffect(() => {
-        if ((!autoConnect && !urlAgentAutoConnect) || autoConnectRef.current || enabled || connected) return;
+        if ((!autoConnect && !urlAgentAutoConnect && !desktopAgentAutoConnect) || autoConnectRef.current || enabled || connected) return;
         autoConnectRef.current = true;
         void toggleAgentConnection({ silent: true });
-    }, [autoConnect, connected, enabled, urlAgentAutoConnect]);
+    }, [autoConnect, desktopAgentAutoConnect, connected, enabled, urlAgentAutoConnect]);
 
     function clearAgentSession(patch: Parameters<typeof setAgentState>[0] = {}) {
         loadThreadsSequenceRef.current += 1;

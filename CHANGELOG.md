@@ -2,6 +2,10 @@
 
 ## Unreleased
 
++ [新增] 新增 `Desktop release` workflow，打版本 tag 时在 macOS（arm64/x64）与 Windows 上分别打包桌面客户端并上传到 Release。
+
++ [新增] 新增 Electron 桌面客户端（`desktop/`），内置本地代理和 Canvas Agent，启动即可使用，无需手动运行代理或 Agent。
+
 + [新增] 新增「壁纸预览」节点插件，在画布里用 iframe 预览并点击交互网页壁纸，可改地址、切换机位、刷新，也可从上游文本节点取地址。
 
 + [新增] 新增 `wallpaper-pipeline` Skill，让 Agent 一键构建网页壁纸、读取构建报告并把结果和预览地址放到画布。

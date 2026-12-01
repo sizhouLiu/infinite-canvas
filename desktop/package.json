@@ -1,0 +1,48 @@
+{
+  "name": "infinite-canvas-desktop",
+  "version": "0.1.0",
+  "description": "Infinite Canvas desktop client",
+  "author": "sizhouLiu",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "electron .",
+    "pack": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.infinite-canvas.desktop",
+    "productName": "Infinite Canvas",
+    "directories": {
+      "output": "release"
+    },
+    "artifactName": "infinite-canvas-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.mjs",
+      "package.json"
+    ],
+    "asar": false,
+    "extraResources": [
+      {
+        "from": "bundle",
+        "to": "bundle"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
