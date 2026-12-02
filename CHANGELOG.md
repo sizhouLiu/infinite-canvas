@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v0.19.1 - 2026-12-02
+
++ [新增] 桌面客户端改用左侧图标导航，去掉顶部横排导航并直接从画布库启动；网页版仍保持原布局。
+
 + [新增] 新增 `Desktop release` workflow，打版本 tag 时在 macOS（arm64/x64）与 Windows 上分别打包桌面客户端并上传到 Release。
 
 + [新增] 新增 Electron 桌面客户端（`desktop/`），内置本地代理和 Canvas Agent，启动即可使用，无需手动运行代理或 Agent。

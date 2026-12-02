@@ -13,6 +13,8 @@ type RuntimeConfig = {
     /** Canvas Agent address and token injected by the desktop app; empty in the browser. */
     AGENT_URL?: string;
     AGENT_TOKEN?: string;
+    /** Platform of the desktop client ("mac" / "win"); empty in the browser. */
+    DESKTOP?: string;
 };
 
 declare global {
@@ -35,3 +37,5 @@ export const ANALYTICS_BAIDU_ID = read("ANALYTICS_BAIDU_ID", import.meta.env.VIT
 export const HOSTED_PROXY_URL = read("PROXY_URL", import.meta.env.VITE_PROXY_URL);
 export const RUNTIME_AGENT_URL = read("AGENT_URL", undefined);
 export const RUNTIME_AGENT_TOKEN = read("AGENT_TOKEN", undefined);
+/** Truthy only inside the desktop client, so the browser build keeps its current layout. */
+export const IS_DESKTOP = Boolean(read("DESKTOP", undefined));

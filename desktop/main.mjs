@@ -146,7 +146,7 @@ async function bootstrap() {
         return net.fetch(pathToFileURL(file).href);
     });
     const [proxyPort, agent] = await Promise.all([startProxy(), startAgent()]);
-    runtimeScript = `window.__RUNTIME_CONFIG__ = ${JSON.stringify({ PROXY_URL: `http://127.0.0.1:${proxyPort}`, AGENT_URL: agent?.url || "", AGENT_TOKEN: agent?.token || "" })};\n`;
+    runtimeScript = `window.__RUNTIME_CONFIG__ = ${JSON.stringify({ PROXY_URL: `http://127.0.0.1:${proxyPort}`, AGENT_URL: agent?.url || "", AGENT_TOKEN: agent?.token || "", DESKTOP: process.platform === "win32" ? "win" : "mac" })};\n`;
     log(`代理 http://127.0.0.1:${proxyPort}${agent ? ` · Agent ${agent.url}` : " · Agent 未启动"}`);
     createWindow();
 }
